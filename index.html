@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALG DETAILLING | Cotizador y Reservas</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #25d366;
+      --accent-dark: #1da851;
+      --blue: #58a6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 140px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d1117 0%, #161f2e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .logo-img {
+      width: 110px;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: inline-block;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .panel label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .row-inputs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .row-inputs > div {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      margin: 18px 0 10px;
+      color: var(--blue);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .item-info h3 {
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .item-info p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .item-price {
+      margin-top: 6px;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .item-price span.bs {
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.82rem;
+      margin-left: 6px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #21262d;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .qty-btn:active {
+      background: #30363d;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(22, 27, 34, 0.97);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .footer-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .total-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .total-usd {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .total-bs {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .wa-btn {
+      background: var(--accent);
+      color: #062211;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .wa-btn:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.jpg" alt="ALG DETAILLING" class="logo-img" onerror="this.style.display='none'" />
+    <h1>ALG DETAILLING</h1>
+    <p>Cotizador y Reservas • Barcelona, Lechería y Puerto La Cruz</p>
+  </header>
+
+  <div class="container">
+    <div class="panel">
+      <div class="row-inputs">
+        <div>
+          <label for="zona">Zona de servicio</label>
+          <select id="zona" onchange="render()">
+            <option value="Barcelona">Barcelona</option>
+            <option value="Lechería">Lechería</option>
+            <option value="Puerto La Cruz">Puerto La Cruz</option>
+          </select>
+        </div>
+        <div>
+          <label for="tasa">Tasa BCV (Bs / USD)</label>
+          <input type="number" id="tasa" value="50" min="1" step="0.01" oninput="render()" />
+        </div>
+      </div>
+      <div style="margin-top: 10px;">
+        <label for="cliente">Tu nombre (opcional para el mensaje)</label>
+        <input type="text" id="cliente" placeholder="Ej. Carlos Pérez" oninput="updateWhatsAppLink()" />
+      </div>
+    </div>
+
+    <h2 class="section-title">Limpieza de Muebles, Colchones y Tapicería</h2>
+    <div id="servicios-list"></div>
+  </div>
+
+  <div class="sticky-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="total-label">Total estimado</div>
+        <div class="total-usd" id="total-usd">$0.00</div>
+        <div class="total-bs" id="total-bs">Bs. 0,00</div>
+      </div>
+      <a id="wa-link" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+        Reservar por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "584120000000";
+
+    const servicios = [
+      { id: "mueble_2p", nombre: "Sofá / Mueble 2 puestos", desc: "Limpieza profunda y desinfección", precio: 25 },
+      { id: "mueble_3p", nombre: "Sofá / Mueble 3 puestos", desc: "Limpieza profunda y desinfección", precio: 35 },
+      { id: "seccional", nombre: "Mueble seccional / L", desc: "Limpieza profunda y desinfección", precio: 50 },
+      { id: "colchon_ind", nombre: "Colchón individual", desc: "Aspirado, lavado y sanitización", precio: 20 },
+      { id: "colchon_mat", nombre: "Colchón matrimonial / Queen", desc: "Aspirado, lavado y sanitización", precio: 30 },
+      { id: "colchon_king", nombre: "Colchón King", desc: "Aspirado, lavado y sanitización", precio: 38 },
+      { id: "silla_poltrona", nombre: "Silla / Poltrona", desc: "Limpieza y remoción de manchas", precio: 12 },
+      { id: "alfombra", nombre: "Alfombra", desc: "Limpieza profunda y desinfección", precio: 20 },
+      { id: "vehiculo_det", nombre: "Detailing automotriz interior/exterior", desc: "Lavado, cuidado de superficies y acabados", precio: 35 }
+    ];
+
+    const cantidades = {};
+    servicios.forEach(s => cantidades[s.id] = 0);
+
+    function cambiarCantidad(id, delta) {
+      cantidades[id] = Math.max(0, (cantidades[id] || 0) + delta);
+      render();
+    }
+
+    function formatoBs(monto) {
+      return "Bs. " + monto.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function render() {
+      const tasa = parseFloat(document.getElementById("tasa").value) || 0;
+      const lista = document.getElementById("servicios-list");
+      lista.innerHTML = "";
+
+      let totalUsd = 0;
+
+      servicios.forEach(s => {
+        const cant = cantidades[s.id] || 0;
+        const subtotalUsd = cant * s.precio;
+        totalUsd += subtotalUsd;
+
+        const bsUnit = (s.precio * tasa).toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-info">
+            <h3>${s.nombre}</h3>
+            <p>${s.desc}</p>
+            <div class="item-price">$${s.precio.toFixed(2)} <span class="bs">(Bs. ${bsUnit})</span></div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" type="button" onclick="cambiarCantidad('${s.id}', -1)">-</button>
+            <span class="qty-val">${cant}</span>
+            <button class="qty-btn" type="button" onclick="cambiarCantidad('${s.id}', 1)">+</button>
+          </div>
+        `;
+        lista.appendChild(card);
+      });
+
+      const totalBs = totalUsd * tasa;
+      document.getElementById("total-usd").textContent = "$" + totalUsd.toFixed(2);
+      document.getElementById("total-bs").textContent = formatoBs(totalBs);
+
+      updateWhatsAppLink(totalUsd, totalBs, tasa);
+    }
+
+    function updateWhatsAppLink(totalUsd = 0, totalBs = 0, tasa = 0) {
+      const zona = document.getElementById("zona").value;
+      const cliente = document.getElementById("cliente").value.trim();
+
+      const elegidos = servicios
+        .filter(s => cantidades[s.id] > 0)
+        .map(s => `- ${cantidades[s.id]}x ${s.nombre} ($${(cantidades[s.id] * s.precio).toFixed(2)})`);
+
+      let texto = `Hola *ALG DETAILLING*, quiero solicitar una cotización / reserva en *${zona}*.\n`;
+      if (cliente) texto += `Nombre: ${cliente}\n`;
+      if (elegidos.length > 0) {
+        texto += `\nServicios seleccionados:\n${elegidos.join("\n")}\n`;
+        texto += `\nTotal estimado: *$${totalUsd.toFixed(2)}* (${formatoBs(totalBs)} a tasa ${tasa})`;
+      } else {
+        texto += `\nQuisiera información sobre disponibilidad y precios.`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+      document.getElementById("wa-link").href = url;
+    }
+
+    render();
+  </script>
+</body>
+</html>
