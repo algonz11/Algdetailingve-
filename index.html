@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALG DETAILLING | Cotizador y Reservas</title>
+  <style>
+    :root {
+      --bg: #090d12;
+      --surface: #111720;
+      --surface-2: #161f2c;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f6fa;
+      --muted: #9aa6b8;
+      --accent: #25d366;
+      --accent-dark: #19a84f;
+      --blue: #4ea1ff;
+      --gold: #eab308;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 110px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-header {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(78, 161, 255, 0.16) 0%, transparent 65%),
+        linear-gradient(180deg, #0e1520 0%, #090d12 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 18px 24px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: rgba(78, 161, 255, 0.12);
+      border: 1px solid rgba(78, 161, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .logo-frame {
+      width: 118px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #141c28;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-header h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .hero-zones {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    .bcv-note {
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      color: #facc15;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .panel label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .row-inputs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .row-inputs > div {
+      flex: 1;
+      min-width: 145px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="file"],
+    select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    select:focus {
+      border-color: var(--blue);
+    }
+
+    input[type="file"] {
+      padding: 8px;
+      font-size: 0.84rem;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 20px 0 10px;
+      color: var(--blue);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 7px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .item-card.active {
+      border-color: rgba(78, 161, 255, 0.45);
+      background: var(--surface-2);
+    }
+
+    .item-info h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .item-info p {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #1d2736;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:active {
+      background: #2b394e;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .photo-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .photo-preview img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .photo-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #4ea1ff 0%, #2d7fe0 100%);
+      color: #07101c;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 8px 20px rgba(45, 127, 224, 0.28);
+    }
+
+    .summary-box {
+      display: none;
+      background: var(--surface-2);
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .summary-box.visible {
+      display: block;
+    }
+
+    .summary-box h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-size: 1.08rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 12px;
+      padding-top: 8px;
+    }
+
+    .wa-btn {
+      background: linear-gradient(135deg, #25d366 0%, #19a84f 100%);
+      color: #052010;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 14px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-header">
+    <span class="hero-badge">Servicio a domicilio</span>
+    <div class="logo-frame">
+      <img src="logo.jpg" alt="ALG DETAILLING" class="logo-img" onerror="this.parentElement.style.display='none'" />
+    </div>
+    <h1>ALG DETAILLING</h1>
+    <p class="hero-sub">Cotizador y Reservas de Limpieza y Detailing</p>
+    <p class="hero-zones">Barcelona • Lechería • Puerto La Cruz</p>
+  </header>
+
+  <div class="container">
+    <div class="bcv-note">
+      💵 Todos los montos se expresan en dólares ($) y se cobran a la <strong>tasa BCV del día del servicio</strong>.
+    </div>
+
+    <div class="panel">
+      <div class="row-inputs">
+        <div>
+          <label for="zona">Zona de servicio</label>
+          <select id="zona">
+            <option value="Barcelona">Barcelona</option>
+            <option value="Lechería">Lechería</option>
+            <option value="Puerto La Cruz">Puerto La Cruz</option>
+          </select>
+        </div>
+        <div>
+          <label for="cliente">Tu nombre (opcional)</label>
+          <input type="text" id="cliente" placeholder="Ej. Carlos Pérez" />
+        </div>
+      </div>
+
+      <div class="row-inputs" style="margin-top: 12px;">
+        <div>
+          <label for="fecha">Fecha deseada</label>
+          <input type="date" id="fecha" />
+        </div>
+        <div>
+          <label for="hora">Hora disponible</label>
+          <select id="hora">
+            <option value="08:00 AM">08:00 AM</option>
+            <option value="09:00 AM">09:00 AM</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="01:00 PM">01:00 PM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="03:00 PM">03:00 PM</option>
+            <option value="04:00 PM">04:00 PM</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Limpieza de Muebles, Colchones y Sillas</h2>
+    <div id="lista-hogar"></div>
+
+    <h2 class="section-title">Detailing Automotriz Interior</h2>
+    <div id="lista-auto"></div>
+
+    <div class="panel" style="margin-top: 16px;">
+      <label for="fotos">Sube fotos para una mejor cotización (opcional)</label>
+      <input type="file" id="fotos" accept="image/*" multiple onchange="mostrarFotos(event)" />
+      <div class="photo-preview" id="photo-preview"></div>
+      <p class="photo-hint">Puedes adjuntar fotos del estado o manchas para afinar la cotización. Al ir a WhatsApp te recordaremos enviarlas en el chat.</p>
+    </div>
+
+    <button class="primary-btn" type="button" onclick="generarCotizacion()">
+      Ver cotización estimada
+    </button>
+    <p class="error-msg" id="error-msg">Selecciona al menos un servicio para calcular tu cotización.</p>
+
+    <div class="summary-box" id="summary-box">
+      <h3>Resumen de tu cotización</h3>
+      <div id="summary-items"></div>
+      <div class="summary-total">
+        <span>Total estimado</span>
+        <span id="summary-total-val">$0.00</span>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-top: 6px;">
+        * Monto expresado en USD, pagadero a la tasa BCV del día del servicio.
+      </p>
+      <a id="wa-link" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">
+        Reservar por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "584248675595";
+
+    const serviciosHogar = [
+      {
+        id: "mueble_2p",
+        nombre: "Sofá / mueble 2 puestos",
+        desc: "Aspirado profundo, pretratamiento de manchas, lavado de tapicería y desinfección.",
+        precio: 30
+      },
+      {
+        id: "mueble_3p",
+        nombre: "Sofá / mueble 3 puestos",
+        desc: "Aspirado profundo, remoción de manchas localizadas, limpieza de fibras y desinfección.",
+        precio: 40
+      },
+      {
+        id: "seccional",
+        nombre: "Mueble seccional L",
+        desc: "Limpieza integral por módulos, tratamiento de manchas, extracción de suciedad y desinfección.",
+        precio: 70
+      },
+      {
+        id: "colchon_ind",
+        nombre: "Colchón individual",
+        desc: "Aspirado de superficie y costuras, limpieza de manchas y sanitización profunda.",
+        precio: 30
+      },
+      {
+        id: "colchon_mat",
+        nombre: "Colchón matrimonial / Queen",
+        desc: "Limpieza profunda de ambas caras/superficie, tratamiento de manchas y sanitización.",
+        precio: 40
+      },
+      {
+        id: "colchon_king",
+        nombre: "Colchón King",
+        desc: "Limpieza profunda de gran formato, atención a manchas y sanitización completa.",
+        precio: 50
+      },
+      {
+        id: "sillas",
+        nombre: "Juego de sillas (c/u)",
+        desc: "Limpieza de asiento y espaldar, tratamiento de manchas y desinfección por unidad.",
+        precio: 8
+      }
+    ];
+
+    const serviciosAuto = [
+      {
+        id: "auto_sedan",
+        nombre: "Vehículo tipo sedán",
+        desc: "Aspirado minucioso, limpieza de asientos, alfombras, techo y plásticos interiores con acabado mate.",
+        precio: 80
+      },
+      {
+        id: "auto_camioneta",
+        nombre: "Camioneta",
+        desc: "Limpieza interior completa de cabinas/filas, tapicería, alfombras y acondicionamiento de superficies.",
+        precio: 120
+      }
+    ];
+
+    const todosServicios = [...serviciosHogar, ...serviciosAuto];
+    const cantidades = {};
+    todosServicios.forEach(s => cantidades[s.id] = 0);
+
+    let cantidadFotos = 0;
+
+    function inicializarFecha() {
+      const inputFecha = document.getElementById("fecha");
+      const hoy = new Date().toISOString().split("T")[0];
+      inputFecha.min = hoy;
+      inputFecha.value = hoy;
+    }
+
+    function cambiarCantidad(id, delta) {
+      cantidades[id] = Math.max(0, (cantidades[id] || 0) + delta);
+      renderListas();
+      document.getElementById("summary-box").classList.remove("visible");
+      document.getElementById("error-msg").style.display = "none";
+    }
+
+    function renderGrupo(servicios, contenedorId) {
+      const lista = document.getElementById(contenedorId);
+      lista.innerHTML = "";
+      servicios.forEach(s => {
+        const cant = cantidades[s.id] || 0;
+        const card = document.createElement("div");
+        card.className = `item-card ${cant > 0 ? "active" : ""}`;
+        card.innerHTML = `
+          <div class="item-info">
+            <h3>${s.nombre}</h3>
+            <p>${s.desc}</p>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" type="button" onclick="cambiarCantidad('${s.id}', -1)">-</button>
+            <span class="qty-val">${cant}</span>
+            <button class="qty-btn" type="button" onclick="cambiarCantidad('${s.id}', 1)">+</button>
+          </div>
+        `;
+        lista.appendChild(card);
+      });
+    }
+
+    function renderListas() {
+      renderGrupo(serviciosHogar, "lista-hogar");
+      renderGrupo(serviciosAuto, "lista-auto");
+    }
+
+    function mostrarFotos(event) {
+      const preview = document.getElementById("photo-preview");
+      preview.innerHTML = "";
+      const files = Array.from(event.target.files || []);
+      cantidadFotos = files.length;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function generarCotizacion() {
+      const elegidos = todosServicios.filter(s => cantidades[s.id] > 0);
+      const errorMsg = document.getElementById("error-msg");
+      const summaryBox = document.getElementById("summary-box");
+
+      if (elegidos.length === 0) {
+        errorMsg.style.display = "block";
+        summaryBox.classList.remove("visible");
+        return;
+      }
+
+      errorMsg.style.display = "none";
+
+      let totalUsd = 0;
+      const itemsContainer = document.getElementById("summary-items");
+      itemsContainer.innerHTML = "";
+
+      const lineasTexto = [];
+
+      elegidos.forEach(s => {
+        const cant = cantidades[s.id];
+        const subtotal = cant * s.precio;
+        totalUsd += subtotal;
+
+        const row = document.createElement("div");
+        row.className = "summary-line";
+        row.innerHTML = `<span>${cant}x ${s.nombre}</span><span>$${subtotal.toFixed(2)}</span>`;
+        itemsContainer.appendChild(row);
+
+        lineasTexto.push(`- ${cant}x ${s.nombre}: $${subtotal.toFixed(2)}`);
+      });
+
+      document.getElementById("summary-total-val").textContent = `$${totalUsd.toFixed(2)}`;
+      summaryBox.classList.add("visible");
+
+      const zona = document.getElementById("zona").value;
+      const cliente = document.getElementById("cliente").value.trim();
+      const fecha = document.getElementById("fecha").value;
+      const hora = document.getElementById("hora").value;
+
+      let mensaje = `Hola *ALG DETAILLING*, quiero reservar una cita en *${zona}*.\n`;
+      if (cliente) mensaje += `Nombre: ${cliente}\n`;
+      if (fecha) mensaje += `Fecha deseada: ${fecha}\n`;
+      if (hora) mensaje += `Hora deseada: ${hora}\n`;
+
+      mensaje += `\nServicios seleccionados:\n${lineasTexto.join("\n")}\n`;
+      mensaje += `\nTotal estimado: *$${totalUsd.toFixed(2)}* (a tasa BCV del día del servicio).\n`;
+
+      if (cantidadFotos > 0) {
+        mensaje += `\n*Nota:* Adjuntaré ${cantidadFotos} foto(s) a continuación para una mejor cotización.`;
+      }
+
+      document.getElementById("wa-link").href =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
+
+      summaryBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    inicializarFecha();
+    renderListas();
+  </script>
+</body>
+</html>
